@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>תפילון עדות המזרח</title>
+  <meta name="description" content="סידור עדות המזרח עם לוח עברי, זמני היום וסימון התוספות של היום">
+  <meta name="theme-color" content="#1d3557">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="תפילון">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Noto+Serif+Hebrew:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="appbar"><a href="#/home" class="brand">תפילון <span>עדות המזרח</span></a></header>
+  <main id="view" class="view"></main>
+  <nav class="tabbar" aria-label="ניווט ראשי">
+    <a href="#/home" data-page="home"><span class="ti">🏠</span>היום</a>
+    <a href="#/siddur" data-page="siddur"><span class="ti">📖</span>סידור</a>
+    <a href="#/zmanim" data-page="zmanim"><span class="ti">🕰️</span>זמנים</a>
+    <a href="#/settings" data-page="settings"><span class="ti">⚙️</span>הגדרות</a>
+  </nav>
+  <script src="lib/hebcal.min.js"></script>
+  <script src="calendar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
