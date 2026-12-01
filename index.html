@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-theme="day">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>תפילון עדות המזרח</title>
-  <meta name="description" content="סידור עדות המזרח עם לוח עברי, זמני היום וסימון התוספות של היום">
-  <meta name="theme-color" content="#1d3557">
+  <title>תפילון</title>
+  <meta name="description" content="תפילון בנוסח עדות המזרח, ספרד ואשכנז, עם זמני היום והלכה יומית">
+  <meta name="theme-color" content="#f7f1e3">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -13,20 +13,43 @@
   <meta name="apple-mobile-web-app-title" content="תפילון">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Noto+Serif+Hebrew:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Noto+Serif+Hebrew:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="appbar"><a href="#/home" class="brand">תפילון <span>עדות המזרח</span></a></header>
-  <main id="view" class="view"></main>
-  <nav class="tabbar" aria-label="ניווט ראשי">
-    <a href="#/home" data-page="home"><span class="ti">🏠</span>היום</a>
-    <a href="#/siddur" data-page="siddur"><span class="ti">📖</span>סידור</a>
-    <a href="#/zmanim" data-page="zmanim"><span class="ti">🕰️</span>זמנים</a>
-    <a href="#/settings" data-page="settings"><span class="ti">⚙️</span>הגדרות</a>
-  </nav>
+  <a class="skip" href="#view">דילוג לתוכן</a>
+  <header class="topbar">
+    <div class="brand-row">
+      <a href="#/" class="brand" aria-label="תפילון, לדף הבית">תפילון</a>
+    </div>
+    <div class="nusach" role="group" aria-label="בחירת נוסח">
+      <button class="nusach-btn" data-n="em" aria-pressed="false">עדות המזרח</button>
+      <button class="nusach-btn" data-n="sefard" aria-pressed="false">ספרד</button>
+      <button class="nusach-btn" data-n="ashkenaz" aria-pressed="false">אשכנז</button>
+    </div>
+    <nav class="tabs" aria-label="תפריט ראשי">
+      <a href="#/cat/weekday" data-cat="weekday">תפילות חול</a>
+      <a href="#/cat/brachot" data-cat="brachot">ברכות</a>
+      <a href="#/cat/more" data-cat="more">נוספות</a>
+      <a href="#/zmanim" data-cat="zmanim">זמנים והלכות</a>
+    </nav>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <div class="toolbar" role="toolbar" aria-label="כלי קריאה">
+    <button id="tb-minus" aria-label="הקטנת גופן">א-<span>הקטנה</span></button>
+    <button id="tb-plus" aria-label="הגדלת גופן">א+<span>הגדלה</span></button>
+    <button id="tb-theme" aria-label="החלפת מצב תצוגה">☀<span>יום</span></button>
+    <button id="tb-pray" aria-pressed="false" aria-label="מצב תפילה">🙏<span>מצב תפילה</span></button>
+    <button id="tb-fav" aria-pressed="false" aria-label="הוספה למועדפים">☆<span>מועדף</span></button>
+    <button id="tb-bm" aria-label="שמירת סימנייה">🔖<span>סימנייה</span></button>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script src="lib/hebcal.min.js"></script>
-  <script src="calendar.js"></script>
+  <script src="data/content.js"></script>
+  <script src="data/halachot.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

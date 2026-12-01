@@ -1,14 +1,14 @@
 {
-  "name": "תפילון עדות המזרח",
+  "name": "תפילון",
   "short_name": "תפילון",
-  "description": "סידור עדות המזרח עם לוח עברי וזמני היום",
+  "description": "תפילון בנוסח עדות המזרח, ספרד ואשכנז, עם זמני היום והלכה יומית",
   "lang": "he",
   "dir": "rtl",
-  "start_url": "./#/home",
+  "start_url": "./#/",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f3ec",
-  "theme_color": "#1d3557",
+  "background_color": "#f7f1e3",
+  "theme_color": "#f7f1e3",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
